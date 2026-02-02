@@ -1,4 +1,5 @@
 import * as pdfjsLib from "./vendor/pdfjs/pdf.mjs";
+import { TextLayerBuilder } from "./vendor/pdfjs/pdf_viewer.mjs";
 import { themes } from "./themes.js";
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = chrome.runtime.getURL(
@@ -113,23 +114,12 @@ const renderPages = async () => {
     indexBadge.textContent = `PAGE ${pageNumber}`;
     pageWrap.appendChild(indexBadge);
 
-    const pageMedia = document.createElement("div");
-    pageMedia.className = "page-media";
-
     const canvas = document.createElement("canvas");
     canvas.width = Math.floor(renderViewport.width);
     canvas.height = Math.floor(renderViewport.height);
     canvas.style.width = `${Math.floor(viewport.width)}px`;
     canvas.style.height = `${Math.floor(viewport.height)}px`;
-    pageMedia.appendChild(canvas);
-
-    const textLayer = document.createElement("div");
-    textLayer.className = "textLayer";
-    textLayer.style.width = `${Math.floor(viewport.width)}px`;
-    textLayer.style.height = `${Math.floor(viewport.height)}px`;
-    pageMedia.appendChild(textLayer);
-
-    pageWrap.appendChild(pageMedia);
+    pageWrap.appendChild(canvas);
 
     elements.pages.appendChild(pageWrap);
 
@@ -141,13 +131,15 @@ const renderPages = async () => {
 
     await renderTask.promise;
 
-    const textContent = await page.getTextContent();
-    await pdfjsLib.renderTextLayer({
-      textContentSource: textContent,
-      container: textLayer,
-      viewport,
-      textDivs: []
-    }).promise;
+    const textLayerBuilder = new TextLayerBuilder({
+      pdfPage: page
+    });
+    textLayerBuilder.div.style.width = `${Math.floor(viewport.width)}px`;
+    textLayerBuilder.div.style.height = `${Math.floor(viewport.height)}px`;
+    textLayerBuilder.div.style.setProperty("--total-scale-factor", viewport.scale);
+    textLayerBuilder.div.style.setProperty("--scale-factor", viewport.scale);
+    pageWrap.appendChild(textLayerBuilder.div);
+    await textLayerBuilder.render({ viewport });
   }
 
   state.rendering = false;
