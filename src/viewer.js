@@ -113,12 +113,23 @@ const renderPages = async () => {
     indexBadge.textContent = `PAGE ${pageNumber}`;
     pageWrap.appendChild(indexBadge);
 
+    const pageMedia = document.createElement("div");
+    pageMedia.className = "page-media";
+
     const canvas = document.createElement("canvas");
     canvas.width = Math.floor(renderViewport.width);
     canvas.height = Math.floor(renderViewport.height);
     canvas.style.width = `${Math.floor(viewport.width)}px`;
     canvas.style.height = `${Math.floor(viewport.height)}px`;
-    pageWrap.appendChild(canvas);
+    pageMedia.appendChild(canvas);
+
+    const textLayer = document.createElement("div");
+    textLayer.className = "textLayer";
+    textLayer.style.width = `${Math.floor(viewport.width)}px`;
+    textLayer.style.height = `${Math.floor(viewport.height)}px`;
+    pageMedia.appendChild(textLayer);
+
+    pageWrap.appendChild(pageMedia);
 
     elements.pages.appendChild(pageWrap);
 
@@ -129,6 +140,14 @@ const renderPages = async () => {
     });
 
     await renderTask.promise;
+
+    const textContent = await page.getTextContent();
+    await pdfjsLib.renderTextLayer({
+      textContentSource: textContent,
+      container: textLayer,
+      viewport,
+      textDivs: []
+    }).promise;
   }
 
   state.rendering = false;
