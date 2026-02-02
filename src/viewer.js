@@ -136,8 +136,10 @@ const renderPages = async () => {
     });
     textLayerBuilder.div.style.width = `${Math.floor(viewport.width)}px`;
     textLayerBuilder.div.style.height = `${Math.floor(viewport.height)}px`;
-    textLayerBuilder.div.style.setProperty("--total-scale-factor", viewport.scale);
-    textLayerBuilder.div.style.setProperty("--scale-factor", viewport.scale);
+    const cssUnitScale = 96 / 72;
+    const totalScale = viewport.scale * cssUnitScale;
+    textLayerBuilder.div.style.setProperty("--total-scale-factor", totalScale);
+    textLayerBuilder.div.style.setProperty("--scale-factor", totalScale);
     pageWrap.appendChild(textLayerBuilder.div);
     await textLayerBuilder.render({ viewport });
   }
