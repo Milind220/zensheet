@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Zensheet</title>
+    <link rel="stylesheet" href="viewer.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-title">Zensheet</div>
+          <div class="brand-sub">Minimal PDF themes for long reads</div>
+        </div>
+
+        <div class="controls">
+          <div class="control-group">
+            <button class="btn" id="zoomOut" title="Zoom out">-</button>
+            <div class="zoom-readout" id="zoomReadout">100%</div>
+            <button class="btn" id="zoomIn" title="Zoom in">+</button>
+            <button class="btn" id="fitWidth" title="Fit width">Fit</button>
+          </div>
+
+          <div class="control-group">
+            <button class="btn" id="prevPage" title="Previous page">Prev</button>
+            <div class="page-readout" id="pageReadout">1 / 1</div>
+            <button class="btn" id="nextPage" title="Next page">Next</button>
+          </div>
+
+          <div class="control-group">
+            <label class="label" for="themeSelect">Theme</label>
+            <select id="themeSelect" class="select"></select>
+          </div>
+
+          <div class="control-group">
+            <input id="fileInput" type="file" accept="application/pdf" hidden />
+            <button class="btn alt" id="openFile">Open PDF</button>
+          </div>
+        </div>
+      </header>
+
+      <main class="viewport" id="viewport">
+        <div class="empty" id="emptyState">
+          <div class="empty-title">Drop a PDF or hit Open</div>
+          <div class="empty-sub">Theme it like an editor.</div>
+          <div class="empty-steps">
+            <div>1. Load the extension</div>
+            <div>2. Open a PDF link</div>
+            <div>3. Choose a theme</div>
+          </div>
+        </div>
+        <div class="pages" id="pages"></div>
+      </main>
+
+      <footer class="statusbar">
+        <div class="status-left" id="docTitle">No document loaded</div>
+        <div class="status-right">
+          <span class="dot"></span>
+          <span id="renderStatus">Idle</span>
+        </div>
+      </footer>
+    </div>
+
+    <script type="module" src="viewer.js"></script>
+  </body>
+</html>

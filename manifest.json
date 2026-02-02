@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "Zensheet",
+  "version": "0.1.0",
+  "description": "Retro-themed PDF viewer with editor-like color themes.",
+  "permissions": ["storage", "activeTab", "tabs", "contextMenus"],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "src/background.js"
+  },
+  "action": {
+    "default_title": "Zensheet PDF Viewer"
+  }
+}
